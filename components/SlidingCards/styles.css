@@ -1,0 +1,93 @@
+.wrapper {
+    height: 100vh;
+    width: 100vw;
+    gap: 10%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    & * {
+        font-family: var(--font-inter);
+    }
+
+    header {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2px;
+
+        .heading,
+        .sub-heading {
+            text-align: center;
+            white-space: nowrap;
+        }
+
+        .heading {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 0;
+        }
+
+        .sub-heading {
+            font-size: 16px;
+        }
+    }
+
+
+    .cards {
+        width: 480px;
+        height: 320px;
+        display: grid;
+        gap: 2px;
+
+        .card {
+            cursor: grab;
+            /* transform:
+                translateY(calc(var(--index) * -8px)) scaleX(calc(1 - var(--index) * 0.06)); */
+            z-index: calc(6 - var(--index));
+            border: 1px solid rgb(235, 235, 235);
+
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0px 0px 12px 4px rgba(0, 0, 0, 0.04);
+            grid-area: 1/1;
+
+            .left {
+                padding-inline: 16px;
+                display: flex;
+                flex-direction: column;
+                border-right: 1px solid rgb(235, 234, 234);
+                gap: 6px;
+                margin-block: 16px;
+            }
+
+            h2 {
+                font-size: 14px;
+                font-weight: 600;
+            }
+
+            p {
+                font-size: 14px;
+                font-weight: 400;
+                line-height: 20px;
+            }
+        }
+    }
+
+    button {
+        background-color: rgb(247, 247, 247);
+        border-radius: 12px;
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: background-color 0.1s ease-out;
+        &:hover {
+            background-color: rgb(240, 240, 240);
+        }
+    }
+}
